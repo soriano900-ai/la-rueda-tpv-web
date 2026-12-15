@@ -247,7 +247,7 @@ $('#points').innerHTML = points.map(([i, t, d]) => `<div class="pt"><svg viewBox
 const vids = [
   ['1-alta-en-un-minuto', 'Tu TPV listo en un minuto', 'Lo das de alta tú, desde casa: tipo de negocio, datos fiscales y a vender.'],
   ['2-comanda-y-cobro', 'Toma nota y cobra en segundos', 'Mesas, notas para cocina, comanda a cada impresora y cobro a partes iguales.'],
-  ['3-movil-y-cocina', 'Del móvil del camarero a la cocina', 'La comanda llega a la pantalla de cocina y el camarero sabe cuándo está listo.'],
+  ['3-movil-y-cocina', 'Del móvil del camarero a la cocina', 'La comanda llega a la pantalla de cocina o a la impresora, y el camarero sabe cuándo está listo.'],
   ['4-reservas-y-carta-qr', 'Reservas y carta con alérgenos', 'Reservas en el plano de mesas y carta QR que esconde lo que el cliente no puede comer.']
 ];
 $('#vids').innerHTML = vids.map(([f, t, d]) => `<article class="vid"><video src="videos/${f}.mp4" poster="videos/${f}.jpg" controls preload="none" playsinline></video><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
