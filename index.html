@@ -122,6 +122,19 @@ footer.site{background:var(--deep);color:#cfd6df;font-size:15px}
 footer.site .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
 footer.site a{color:#F6F0E4}
 .muted{color:var(--soft);font-size:14px}
+.ia{background:var(--card);border-block:1px solid var(--line)}
+.ia .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.ia .in{grid-template-columns:1fr}}
+.iaul{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px}
+.iaul li{padding:14px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:17px}
+.chat{background:var(--deep);border-radius:22px;padding:22px;display:grid;gap:12px;color:#F6F0E4}
+.chat .muted{color:#9fa9b7}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;font-size:16px}
+.msg.you{justify-self:end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{justify-self:start;background:#2b3a50;border-bottom-left-radius:4px}
+.msg .card{margin-top:10px;background:#F6F0E4;color:#1E2A3A;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.msg .card small{color:#5b6676;font-weight:600}
+.msg .card .ok{margin-top:8px;background:var(--oli);color:#fff;text-align:center;font-weight:700;border-radius:10px;padding:8px}
 </style>
 </head>
 <body>
@@ -129,14 +142,14 @@ footer.site a{color:#F6F0E4}
 
 <nav class="top"><div class="in">
   <a class="logo" href="#inicio"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#E8A93B" stroke-width="12"/><g stroke="#E8A93B" stroke-width="7"><line x1="62" y1="50" x2="84" y2="50"/><line x1="56" y1="60.4" x2="67" y2="79.4"/><line x1="44" y1="60.4" x2="33" y2="79.4"/><line x1="38" y1="50" x2="16" y2="50"/><line x1="44" y1="39.6" x2="33" y2="20.6"/><line x1="56" y1="39.6" x2="67" y2="20.6"/></g><circle cx="50" cy="50" r="9" fill="#C8492A"/></svg>La Rueda <span>TPV</span></a>
-  <div class="links"><a href="#historia">Quiénes somos</a><a href="#videos">Verlo funcionar</a><a href="#precios">Precios</a><a href="#cambiate">Cambiarte</a><a href="#verifactu">¿Cumples VeriFactu?</a><a href="#preguntas">Preguntas</a></div>
+  <div class="links"><a href="#asistente">Asistente de IA</a><a href="#historia">Quiénes somos</a><a href="#videos">Verlo funcionar</a><a href="#precios">Precios</a><a href="#cambiate">Cambiarte</a><a href="#verifactu">¿Cumples VeriFactu?</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn pri" href="#precios">Calcula tu precio</a>
 </div></nav>
 
 <header class="hero band" id="inicio"><div class="in">
   <div>
     <h1>Hecho por hosteleros, para hosteleros.</h1>
-    <p class="lead">Para el bar y el restaurante que no llegan a todo. Cobra, manda a cocina, cumple con Hacienda y sabe qué platos te dan dinero. Desde 29 €/mes, sin permanencia.</p>
+    <p class="lead">Para el bar y el restaurante que no llegan a todo. Cobra, manda a cocina, cumple con Hacienda y sabe qué platos te dan dinero, con un asistente de IA que lo maneja por ti. Desde 29 €/mes, sin permanencia.</p>
     <div class="cta"><a class="btn pri" href="#precios">Calcula tu precio en 1 minuto</a><a class="btn sec" href="#videos">Verlo funcionar</a></div>
     <p class="note"><b>¿Vienes de otro TPV?</b> Te lo dejamos montado gratis y te pagamos hasta 3 meses de la permanencia que te quede.</p>
   </div>
@@ -149,6 +162,27 @@ footer.site a{color:#F6F0E4}
 <section class="founders"><div class="in band" style="padding-block:22px">
   <div><b class="big">Oferta fundadores: 20 % menos, para siempre.</b>Solo para los 50 primeros negocios que se unan.</div>
   <div class="seats"><div class="bar"><i id="seatbar" style="width:100%"></i></div><span id="seats">Quedan 50 de 50 plazas</span></div>
+</div></section>
+
+<section class="ia band" id="asistente"><div class="in">
+  <div>
+    <h2>Tu TPV, con un asistente de IA que lo maneja por ti</h2>
+    <p class="lead">Háblale o escríbele, como a un compañero. La IA que ahorra horas al hostelero pequeño, sin cambiar de TPV. Desde 19 €/mes.</p>
+    <ul class="iaul">
+      <li><b>«Sube la caña a 2,20 €»</b> y te enseña el antes y el después. No toca nada hasta que tú confirmas.</li>
+      <li><b>«Quita las gambas de la carta hoy»</b> y desaparecen del TPV y de la carta QR.</li>
+      <li><b>Haz una foto a la factura</b> de un proveedor y queda guardada con su importe y su IVA.</li>
+      <li><b>Pregúntale cómo va el día</b> o qué platos te dejan más dinero.</li>
+    </ul>
+    <p class="muted">Cambios en la carta, los precios, las mesas y los colores. Los tickets, las facturas, los cierres y los impuestos no los toca nunca: eso lo manejas tú. Puede equivocarse, por eso siempre te pide confirmación antes de cambiar nada.</p>
+  </div>
+  <div class="chat" aria-label="Ejemplo de conversación con el asistente">
+    <div class="msg you">Sube la caña a 2,20 €</div>
+    <div class="msg ai">Te lo preparo. Revisa y confirma:<div class="card"><small>Cambiar precio</small><b>Caña</b><span>2,00 € → 2,20 €</span><div class="ok">Confirmar</div></div></div>
+    <div class="msg you">Sí</div>
+    <div class="msg ai">Hecho. La caña cuesta 2,20 €.</div>
+    <small class="muted">Conversación de ejemplo. El asistente se contrata como módulo aparte.</small>
+  </div>
 </div></section>
 
 <section class="story band" id="historia"><div class="in">
@@ -233,6 +267,7 @@ const ico = {
   mod: '<rect x="4" y="4" width="14" height="14" rx="3" fill="#C8492A"/><rect x="22" y="4" width="14" height="14" rx="3" fill="#E8A93B"/><rect x="4" y="22" width="14" height="14" rx="3" fill="#E8A93B"/><rect x="22" y="22" width="14" height="14" rx="3" fill="none" stroke="#5E7F5A" stroke-width="3" stroke-dasharray="4 3"/>',
   cam: '<path d="M6 30 20 8l14 22z" fill="none" stroke="#5E7F5A" stroke-width="3"/><path d="M14 22h12" stroke="#C8492A" stroke-width="3.5"/><circle cx="20" cy="30" r="4" fill="#E8A93B"/>',
   hab: '<path d="M6 8h28v18H18l-8 7v-7H6z" fill="none" stroke="#5E7F5A" stroke-width="3"/><circle cx="14" cy="17" r="2.5" fill="#C8492A"/><circle cx="20" cy="17" r="2.5" fill="#C8492A"/><circle cx="26" cy="17" r="2.5" fill="#C8492A"/>',
+  ia: '<rect x="5" y="6" width="30" height="22" rx="6" fill="none" stroke="#5E7F5A" stroke-width="3"/><path d="M14 28v7l8-7" fill="#5E7F5A"/><circle cx="15" cy="17" r="2.5" fill="#C8492A"/><circle cx="25" cy="17" r="2.5" fill="#E8A93B"/>',
   din: '<path d="M6 32h28" stroke="#5E7F5A" stroke-width="3"/><rect x="9" y="20" width="6" height="12" fill="#E8A93B"/><rect x="18" y="13" width="6" height="19" fill="#E8A93B"/><rect x="27" y="6" width="6" height="26" fill="#C8492A"/>'
 };
 const points = [
@@ -240,6 +275,7 @@ const points = [
   ['mod', 'Pagas solo lo que usas', 'Base de 29 € al mes y módulos de 6 a 19 €. Si un mes no necesitas algo, lo quitas.'],
   ['cam', 'Cambiarte no te cuesta nada', 'Te lo montamos gratis con tu carta y tus mesas, y te ayudamos con la permanencia que te quede.'],
   ['hab', 'Te contesta un hostelero', 'Por WhatsApp. Alguien que sabe lo que es un sábado a las diez de la noche con la terraza llena.'],
+  ['ia', 'Un asistente que hace el trabajo pesado', 'Cambia un precio, oculta un plato o guarda una factura con una foto. Se lo dices y tú confirmas.'],
   ['din', 'Tu TPV te dice si ganas dinero', 'Lo que te cuesta cada plato, qué te deja de verdad y cuánto tienes que vender para no perder.']
 ];
 $('#points').innerHTML = points.map(([i, t, d]) => `<div class="pt"><svg viewBox="0 0 40 40" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -261,7 +297,7 @@ const mods = [
   ['escandallos', 'Escandallos y rentabilidad', 'Coste y margen de cada plato y avisos cuando suben los precios.', 15],
   ['stock', 'Stock y proveedores', 'Existencias que bajan solas con cada venta y pedidos a proveedores.', 12],
   ['contabilidad', 'Contabilidad', 'Facturas de proveedores, libros de IVA y resultado del negocio.', 19],
-  ['asistente', 'Asistente de IA', 'Cambia la carta o guarda una factura con una foto, hablándole.', 19]
+  ['asistente', 'Asistente de IA', 'Cambia la carta o guarda una factura con una foto, por voz o por escrito. Siempre te pide confirmación.', 19]
 ];
 let sel = new Set(['cocina', 'carta']);
 try { const s = JSON.parse(localStorage.getItem('lr-mods')); if (Array.isArray(s)) sel = new Set(s); } catch (e) {}
