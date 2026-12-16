@@ -166,22 +166,22 @@ footer.site a{color:#F6F0E4}
 
 <section class="ia band" id="asistente"><div class="in">
   <div>
-    <h2>Tu TPV, con un asistente de IA que lo maneja por ti</h2>
-    <p class="lead">Háblale o escríbele, como a un compañero. La IA que ahorra horas al hostelero pequeño, sin cambiar de TPV. Desde 19 €/mes.</p>
+    <h2>Tu TPV, con un asistente de IA que lo maneja por ti <span class="tag">En pruebas · próximamente</span></h2>
+    <p class="lead">Gestiona casi todo tu restaurante hablando, y siempre te pide confirmación antes de cambiar algo. La IA que ahorra horas al hostelero pequeño, sin cambiar de TPV. Desde 19 €/mes.</p>
     <ul class="iaul">
       <li><b>«Sube la caña a 2,20 €»</b> y te enseña el antes y el después. No toca nada hasta que tú confirmas.</li>
       <li><b>«Quita las gambas de la carta hoy»</b> y desaparecen del TPV y de la carta QR.</li>
       <li><b>Haz una foto a la factura</b> de un proveedor y queda guardada con su importe y su IVA.</li>
       <li><b>Pregúntale cómo va el día</b> o qué platos te dejan más dinero.</li>
     </ul>
-    <p class="muted">Cambios en la carta, los precios, las mesas y los colores. Los tickets, las facturas, los cierres y los impuestos no los toca nunca: eso lo manejas tú. Puede equivocarse, por eso siempre te pide confirmación antes de cambiar nada.</p>
+    <p class="muted">Te ayuda con la carta, los precios, las mesas y los colores, y con guardar facturas de proveedores. No toca nunca los cobros, las facturas a clientes, el cierre de caja, los impuestos, los clientes ni los empleados: eso lo manejas tú. Estamos terminando de probarlo; puede equivocarse, por eso siempre te pide confirmación.</p>
   </div>
   <div class="chat" aria-label="Ejemplo de conversación con el asistente">
     <div class="msg you">Sube la caña a 2,20 €</div>
     <div class="msg ai">Te lo preparo. Revisa y confirma:<div class="card"><small>Cambiar precio</small><b>Caña</b><span>2,00 € → 2,20 €</span><div class="ok">Confirmar</div></div></div>
     <div class="msg you">Sí</div>
     <div class="msg ai">Hecho. La caña cuesta 2,20 €.</div>
-    <small class="muted">Conversación de ejemplo. El asistente se contrata como módulo aparte.</small>
+    <small class="muted">Conversación de ejemplo. Función en pruebas; se contrata como módulo aparte.</small>
   </div>
 </div></section>
 
@@ -297,7 +297,7 @@ const mods = [
   ['escandallos', 'Escandallos y rentabilidad', 'Coste y margen de cada plato y avisos cuando suben los precios.', 15],
   ['stock', 'Stock y proveedores', 'Existencias que bajan solas con cada venta y pedidos a proveedores.', 12],
   ['contabilidad', 'Contabilidad', 'Facturas de proveedores, libros de IVA y resultado del negocio.', 19],
-  ['asistente', 'Asistente de IA', 'Cambia la carta o guarda una factura con una foto, por voz o por escrito. Siempre te pide confirmación.', 19]
+  ['asistente', 'Asistente de IA', 'En pruebas. Cambia la carta o guarda una factura con una foto, por voz o por escrito. Siempre te pide confirmación.', 19]
 ];
 let sel = new Set(['cocina', 'carta']);
 try { const s = JSON.parse(localStorage.getItem('lr-mods')); if (Array.isArray(s)) sel = new Set(s); } catch (e) {}
