@@ -135,6 +135,28 @@ footer.site a{color:#F6F0E4}
 .msg .card{margin-top:10px;background:#F6F0E4;color:#1E2A3A;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
 .msg .card small{color:#5b6676;font-weight:600}
 .msg .card .ok{margin-top:8px;background:var(--oli);color:#fff;text-align:center;font-weight:700;border-radius:10px;padding:8px}
+.mexp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;margin-top:28px;align-items:start}
+@media(max-width:900px){.mexp{grid-template-columns:1fr}}
+.mlist{display:grid;gap:8px}
+@media(max-width:900px){.mlist{display:flex;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}.mlist button{flex:none}}
+.mlist button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Figtree,sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
+.mlist button small{font-weight:600;color:var(--soft)}
+.mlist button[aria-selected=true]{background:var(--deep);color:#F6F0E4;border-color:var(--deep)}
+.mlist button[aria-selected=true] small{color:var(--mus)}
+.mpanel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mpanel video{width:100%;aspect-ratio:16/9;background:#1E2A3A;display:block}
+.mpanel .phone{background:var(--deep);padding:16px;display:flex;justify-content:center}
+.mpanel .phone video{width:auto;height:min(520px,70vh);aspect-ratio:auto;border-radius:12px;max-width:100%}
+.mpanel .txt{padding:22px 26px 26px}
+.mpanel .txt h3{font-size:26px;margin:0 0 8px}
+.mpanel .txt ul{margin:12px 0 18px;padding-left:20px;color:var(--soft)}
+.mpanel .txt .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mpanel .price-tag{font-weight:800;font-size:20px}
+.soon{padding:28px;background:var(--deep)}
+.webs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:16px}
+.off.wide h3{margin-bottom:8px}
+nav.top .links{gap:16px}
+@media(max-width:860px){nav.top .links{display:flex;flex-wrap:nowrap;order:3;width:100%;overflow-x:auto;gap:18px;padding-bottom:4px;margin:0}nav.top .in{flex-wrap:wrap}nav.top .links a{white-space:nowrap;flex:none}}
 </style>
 </head>
 <body>
@@ -142,7 +164,7 @@ footer.site a{color:#F6F0E4}
 
 <nav class="top"><div class="in">
   <a class="logo" href="#inicio"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#E8A93B" stroke-width="12"/><g stroke="#E8A93B" stroke-width="7"><line x1="62" y1="50" x2="84" y2="50"/><line x1="56" y1="60.4" x2="67" y2="79.4"/><line x1="44" y1="60.4" x2="33" y2="79.4"/><line x1="38" y1="50" x2="16" y2="50"/><line x1="44" y1="39.6" x2="33" y2="20.6"/><line x1="56" y1="39.6" x2="67" y2="20.6"/></g><circle cx="50" cy="50" r="9" fill="#C8492A"/></svg>La Rueda <span>TPV</span></a>
-  <div class="links"><a href="#asistente">Asistente de IA</a><a href="#historia">Quiénes somos</a><a href="#videos">Verlo funcionar</a><a href="#precios">Precios</a><a href="#cambiate">Cambiarte</a><a href="#verifactu">¿Cumples VeriFactu?</a><a href="#preguntas">Preguntas</a></div>
+  <div class="links"><a href="#historia">Quiénes somos</a><a href="#modulos">Módulos</a><a href="#precios">Precios</a><a href="#cambiate">Cambiarte</a><a href="#verifactu">VeriFactu</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn pri" href="#precios">Calcula tu precio</a>
 </div></nav>
 
@@ -164,27 +186,6 @@ footer.site a{color:#F6F0E4}
   <div class="seats"><div class="bar"><i id="seatbar" style="width:100%"></i></div><span id="seats">Quedan 50 de 50 plazas</span></div>
 </div></section>
 
-<section class="ia band" id="asistente"><div class="in">
-  <div>
-    <h2>Tu TPV, con un asistente de IA que lo maneja por ti <span class="tag">En pruebas · próximamente</span></h2>
-    <p class="lead">Gestiona casi todo tu restaurante hablando, y siempre te pide confirmación antes de cambiar algo. La IA que ahorra horas al hostelero pequeño, sin cambiar de TPV. Desde 19 €/mes.</p>
-    <ul class="iaul">
-      <li><b>«Sube la caña a 2,20 €»</b> y te enseña el antes y el después. No toca nada hasta que tú confirmas.</li>
-      <li><b>«Quita las gambas de la carta hoy»</b> y desaparecen del TPV y de la carta QR.</li>
-      <li><b>Haz una foto a la factura</b> de un proveedor y queda guardada con su importe y su IVA.</li>
-      <li><b>Pregúntale cómo va el día</b> o qué platos te dejan más dinero.</li>
-    </ul>
-    <p class="muted">Te ayuda con la carta, los precios, las mesas y los colores, y con guardar facturas de proveedores. No toca nunca los cobros, las facturas a clientes, el cierre de caja, los impuestos, los clientes ni los empleados: eso lo manejas tú. Estamos terminando de probarlo; puede equivocarse, por eso siempre te pide confirmación.</p>
-  </div>
-  <div class="chat" aria-label="Ejemplo de conversación con el asistente">
-    <div class="msg you">Sube la caña a 2,20 €</div>
-    <div class="msg ai">Te lo preparo. Revisa y confirma:<div class="card"><small>Cambiar precio</small><b>Caña</b><span>2,00 € → 2,20 €</span><div class="ok">Confirmar</div></div></div>
-    <div class="msg you">Sí</div>
-    <div class="msg ai">Hecho. La caña cuesta 2,20 €.</div>
-    <small class="muted">Conversación de ejemplo. Función en pruebas; se contrata como módulo aparte.</small>
-  </div>
-</div></section>
-
 <section class="story band" id="historia"><div class="in">
   <div>
     <h2>No somos una empresa de software. Tenemos un restaurante y nos dedicamos a esto.</h2>
@@ -202,10 +203,13 @@ footer.site a{color:#F6F0E4}
   <div class="grid5" id="points"></div>
 </div></section>
 
-<section class="band" id="videos"><div class="in">
-  <h2>Míralo funcionar antes de decidir nada</h2>
-  <p class="lead">Sin trucos ni montajes: grabado directamente en el TPV con un restaurante de ejemplo.</p>
-  <div class="vids" id="vids"></div>
+<section class="band" id="modulos"><div class="in">
+  <h2>Cada módulo, explicado en un vídeo</h2>
+  <p class="lead">Elige uno y míralo funcionar. Solo pagas los que uses.</p>
+  <div class="mexp">
+    <div class="mlist" role="tablist" aria-label="Módulos" id="mlist"></div>
+    <div class="mpanel" id="mpanel" role="tabpanel" aria-live="polite"></div>
+  </div>
 </div></section>
 
 <section class="price band" id="precios"><div class="in">
@@ -231,6 +235,10 @@ footer.site a{color:#F6F0E4}
   <h2>Cambiarte no te cuesta nada</h2>
   <p class="lead">Sabemos lo que da pereza cambiar de TPV en plena temporada. Por eso nos encargamos nosotros.</p>
   <div class="offers" id="offers"></div>
+  <div class="webs">
+    <div class="off wide"><h3>Web gratis con el TPV completo</h3><p>Si contratas el TPV con los 8 módulos, te hacemos la web de tu local sin cobrarte la creación. Partimos de una plantilla y la adaptamos a ti: tu logo, tus fotos, tus colores y tus textos. La carta se actualiza sola desde el TPV: cambias un plato o un precio y cambia también en tu web. Tú solo pagas el dominio (unos 10 a 15 € al año) y el alojamiento, que puede ser gratuito.</p></div>
+    <div class="off wide"><h3>¿Ya tienes web? Conectamos tu carta con el TPV</h3><p>Si ya tienes tu propia web, estudiamos contigo cómo sincronizar su carta con el TPV, para que lo que cambies en una aparezca en el otro. Según la plataforma de tu web lo estudiamos contigo y te decimos qué se puede hacer.</p></div>
+  </div>
 </div></section>
 
 <section class="quiz band" id="verifactu"><div class="in">
@@ -280,14 +288,6 @@ const points = [
 ];
 $('#points').innerHTML = points.map(([i, t, d]) => `<div class="pt"><svg viewBox="0 0 40 40" aria-hidden="true">${ico[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-const vids = [
-  ['1-alta-en-un-minuto', 'Tu TPV listo en un minuto', 'Lo das de alta tú, desde casa: tipo de negocio, datos fiscales y a vender.'],
-  ['2-comanda-y-cobro', 'Toma nota y cobra en segundos', 'Mesas, notas para cocina, comanda a cada impresora y cobro a partes iguales.'],
-  ['3-movil-y-cocina', 'Del móvil del camarero a la cocina', 'La comanda llega a la pantalla de cocina o a la impresora, y el camarero sabe cuándo está listo.'],
-  ['4-reservas-y-carta-qr', 'Reservas y carta con alérgenos', 'Reservas en el plano de mesas y carta QR que esconde lo que el cliente no puede comer.']
-];
-$('#vids').innerHTML = vids.map(([f, t, d]) => `<article class="vid"><video src="videos/${f}.mp4" poster="videos/${f}.jpg" controls preload="none" playsinline></video><div><h3>${t}</h3><p>${d}</p></div></article>`).join('');
-
 const base = { n: 'Base: TPV y todo lo legal', d: 'Mesas, comandas desde el móvil, tickets y facturas con VeriFactu, cierres de caja, informes, fichaje y hoja de alérgenos.', p: 29 };
 const mods = [
   ['cocina', 'Pantalla de cocina', 'Las comandas en una tablet con su tiempo; el camarero ve cuándo está listo.', 9],
@@ -323,6 +323,31 @@ function calc() {
 $('#mods').addEventListener('change', e => { const v = e.target.value; if (!v) return; e.target.checked ? sel.add(v) : sel.delete(v); calc(); });
 $('#fund').addEventListener('change', calc); $('#vengo').addEventListener('change', calc);
 calc();
+
+const MM = [
+  ['base', 'TPV base', 29, 'videos/2-comanda-y-cobro', 'desk', 'Tomar nota, mandar a cocina y cobrar', ['Plano de mesas, comandas desde el móvil y cobro a partes iguales.', 'Tickets y facturas, cierres de caja e informes.', 'Fichaje de empleados y hoja de alérgenos incluidos.']],
+  ['cocina', 'Pantalla de cocina', 9, 'videos/mod-cocina', 'desk', 'Las comandas, en una tablet', ['Cada comanda llega al momento, con su tiempo de espera.', 'Los entrantes salen primero; los principales esperan a que los pidas.', 'Un toque cuando el plato está listo y al camarero le suena la campana en su móvil.']],
+  ['reservas', 'Reservas', 9, 'videos/mod-reservas', 'desk', 'Reservas en el plano de mesas', ['Libreta de reservas con su mesa, su hora y sus notas.', 'Te avisa si esa mesa ya está reservada con menos de 2 horas de diferencia.', 'Con "Han llegado" se abre la mesa con las personas de la reserva.', 'Próximamente: turnos, duración por mesa y asignación automática de mesa.']],
+  ['carta', 'Carta digital con QR', 6, 'videos/mod-carta', 'phone', 'Carta con alérgenos en el móvil del cliente', ['El cliente abre la carta con un QR, sin descargar nada.', 'Marca sus alergias y desaparece lo que las lleva: los 14 alérgenos de la ley.', 'Puede copiar tu carta de la web de tu negocio.']],
+  ['fidelizacion', 'Clientes y puntos', 9, 'videos/mod-clientes', 'desk', 'Tus habituales, premiados', ['Cada cliente gana un 5 % de lo que paga como saldo.', 'Se guarda su teléfono solo con su permiso.', 'Al cobrar lo buscas por teléfono y gasta su saldo como descuento.']],
+  ['escandallos', 'Escandallos y rentabilidad', 15, 'videos/mod-escandallos', 'desk', 'Cuánto te cuesta y cuánto te deja cada plato', ['Coste, margen y precio recomendado de cada plato con tus facturas.', 'Te avisa cuando un proveedor sube el precio y a qué platos afecta.', 'Te dice qué platos te convienen de verdad.']],
+  ['stock', 'Stock y proveedores', 12, 'videos/mod-stock', 'desk', 'Que no se te acabe nada', ['Las existencias bajan solas con cada venta.', 'Avisos de lo que baja del mínimo.', 'Prepara el pedido de cada proveedor para que solo lo revises.']],
+  ['contabilidad', 'Contabilidad', 19, 'videos/mod-contabilidad', 'desk', 'Para quien no es contable', ['Ventas, gastos y beneficio, sin hojas de cálculo.', 'Facturas de proveedores por pagar y pagadas.', 'Libros de IVA y asientos listos para pasárselos a tu gestoría. Son borradores: no sustituye a tu gestoría.']],
+  ['asistente', 'Asistente de IA', 19, null, 'chat', 'Maneja tu TPV hablándole', ['Cambia un precio, oculta un plato o guarda una factura con una foto, por voz o por escrito.', 'Siempre te pide confirmación antes de cambiar nada.', 'No toca nunca los cobros, las facturas a clientes, el cierre de caja, los impuestos, los clientes ni los empleados.']]
+];
+const CHAT = '<div class="chat" aria-label="Ejemplo de conversación con el asistente"><div class="msg you">Sube la caña a 2,20 €</div><div class="msg ai">Te lo preparo. Revisa y confirma:<div class="card"><small>Cambiar precio</small><b>Caña</b><span>2,00 € → 2,20 €</span><div class="ok">Confirmar</div></div></div><div class="msg you">Sí</div><div class="msg ai">Hecho. La caña cuesta 2,20 €.</div><small class="muted">Conversación de ejemplo. Función en pruebas.</small></div>';
+function showMod(id, scroll) {
+  const m = MM.find(x => x[0] === id) || MM[0];
+  document.querySelectorAll('#mlist button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === m[0]));
+  const media = m[4] === 'chat' ? `<div class="soon">${CHAT}</div>` : `<div class="${m[4] === 'phone' ? 'phone' : ''}"><video src="${m[3]}.mp4" poster="${m[3]}.jpg" controls preload="metadata" playsinline></video></div>`;
+  const beta = m[0] === 'asistente' ? ' <span class="tag">En pruebas · próximamente</span>' : '';
+  $('#mpanel').innerHTML = `${media}<div class="txt"><h3>${m[5]}${beta}</h3><ul>${m[6].map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><span class="price-tag">${m[0] === 'base' ? 'Base: ' + m[2] + ' €/mes' : m[2] + ' €/mes'}</span>${m[0] === 'base' ? '' : `<button class="btn pri" type="button" data-add="${m[0]}">Añadir a mi precio</button>`}<a class="btn sec" href="#precios">Ver precio total</a></div></div>`;
+  if (scroll) $('#modulos').scrollIntoView({ block: 'start' });
+}
+$('#mlist').innerHTML = MM.map(m => `<button type="button" role="tab" data-id="${m[0]}" aria-selected="false">${m[1]}<small>${m[0] === 'base' ? '29 €' : m[2] + ' €'}</small></button>`).join('');
+$('#mlist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMod(b.dataset.id); });
+$('#mpanel').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; sel.add(b.dataset.add); calc(); b.textContent = 'Añadido ✓'; });
+showMod('base');
 
 const offers = [
   ['0 €', 'Alta gratis', 'Si vienes de otro TPV no pagas la puesta en marcha: pasamos tu carta, tus mesas y tus impresoras.'],
