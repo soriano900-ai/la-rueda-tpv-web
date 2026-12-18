@@ -204,8 +204,8 @@ nav.top .links{gap:16px}
 </div></section>
 
 <section class="band" id="modulos"><div class="in">
-  <h2>Cada módulo, explicado en un vídeo</h2>
-  <p class="lead">Elige uno y míralo funcionar. Solo pagas los que uses.</p>
+  <h2>Cada módulo, explicado y en vídeo</h2>
+  <p class="lead">Elige uno y míralo funcionar. Solo pagas los que uses. El asistente de IA y la web no tienen vídeo todavía.</p>
   <div class="mexp">
     <div class="mlist" role="tablist" aria-label="Módulos" id="mlist"></div>
     <div class="mpanel" id="mpanel" role="tabpanel" aria-live="polite"></div>
@@ -216,7 +216,7 @@ nav.top .links{gap:16px}
   <div>
     <h2>Pagas solo lo que usas</h2>
     <p class="lead">Nada de tres planes en los que siempre te sobra algo. Una base con todo lo que pide la ley y los módulos que tú elijas. Cuantos más llevas, menos pagas por cada uno.</p>
-    <div class="steps" id="steps"><span data-k="3">3 módulos: −10 %</span><span data-k="5">5 módulos: −20 %</span><span data-k="8">Los 8: −40 %</span></div>
+    <div class="steps" id="steps"><span data-k="3">3 módulos: −10 %</span><span data-k="5">5 módulos: −20 %</span><span data-k="full">Todos los módulos: −40 % y web gratis</span></div>
     <div class="mods" id="mods"></div>
   </div>
   <aside class="sum" aria-live="polite">
@@ -240,7 +240,7 @@ nav.top .links{gap:16px}
   <p class="lead">Sabemos lo que da pereza cambiar de TPV en plena temporada. Por eso nos encargamos nosotros.</p>
   <div class="offers" id="offers"></div>
   <div class="webs">
-    <div class="off wide"><h3>Web gratis con el TPV completo</h3><p>Si contratas el TPV con los 8 módulos, te hacemos la web de tu local sin cobrarte la creación. Partimos de una plantilla y la adaptamos a ti: tu logo, tus fotos, tus colores y tus textos. La carta se actualiza sola desde el TPV: cambias un plato o un precio y cambia también en tu web. Tú solo pagas el dominio (unos 10 a 15 € al año) y el alojamiento, que puede ser gratuito.</p></div>
+    <div class="off wide"><h3>Tu web, gratis con el TPV completo</h3><p>Te creamos la web de tu local sin cobrarte la creación. Partimos de una plantilla y la adaptamos a ti: tu logo, tus fotos, tus colores y tus textos. La carta se actualiza sola desde el TPV y lleva un botón de reservas. Con todos los módulos del TPV la web va incluida. Si prefieres tener solo la web con otro plan, es el módulo Web: 9 €/mes con alojamiento incluido. El dominio va aparte, a tu nombre (unos 12 € al año).</p></div>
     <div class="off wide"><h3>¿Ya tienes web? Conectamos tu carta con el TPV</h3><p>Si ya tienes tu propia web, estudiamos contigo cómo sincronizar su carta con el TPV, para que lo que cambies en una aparezca en el otro. Según la plataforma de tu web lo estudiamos contigo y te decimos qué se puede hacer.</p></div>
   </div>
 </div></section>
@@ -311,29 +311,32 @@ const mods = [
   ['escandallos', 'Escandallos y rentabilidad', 'Coste y margen de cada plato y avisos cuando suben los precios.', 15],
   ['stock', 'Stock y proveedores', 'Existencias que bajan solas con cada venta y pedidos a proveedores.', 12],
   ['contabilidad', 'Contabilidad', 'Facturas de proveedores, libros de IVA y resultado del negocio.', 19],
-  ['asistente', 'Asistente de IA', 'En pruebas. Cambia la carta o guarda una factura con una foto, por voz o por escrito. Siempre te pide confirmación.', 19]
+  ['asistente', 'Asistente de IA', 'En pruebas. Cambia la carta o guarda una factura con una foto, por voz o por escrito. Siempre te pide confirmación.', 19],
+  ['web', 'Web de tu negocio', 'Te creamos la web gratis, con alojamiento, tu carta conectada al TPV y botón de reservas. Gratis con todos los módulos.', 9]
 ];
 let sel = new Set(['cocina', 'carta']);
 try { const s = JSON.parse(localStorage.getItem('lr-mods')); if (Array.isArray(s)) sel = new Set(s); } catch (e) {}
 $('#mods').innerHTML = `<div class="mod base"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#5E7F5A"/><path d="m6 11 3.5 3.5L16 8" fill="none" stroke="#fff" stroke-width="2.5"/></svg><div><b>${base.n}</b><small>${base.d}</small></div><span class="eur">${base.p} €</span></div>` +
   mods.map(([id, n, d, p]) => `<label class="mod" data-id="${id}"><input type="checkbox" id="m-${id}" value="${id}"><div><b>${n}</b><small>${d}</small></div><span class="eur">${p} €</span></label>`).join('');
-const pct = n => n >= 8 ? 40 : n >= 5 ? 20 : n >= 3 ? 10 : 0;
+const TODOS = ['cocina', 'reservas', 'carta', 'fidelizacion', 'escandallos', 'stock', 'contabilidad', 'asistente'];
+const pct = (n, full) => full ? 40 : n >= 5 ? 20 : n >= 3 ? 10 : 0;
 function calc() {
   document.querySelectorAll('.mod[data-id]').forEach(el => { const on = sel.has(el.dataset.id); el.classList.toggle('on', on); el.querySelector('input').checked = on; });
   const chosen = mods.filter(m => sel.has(m[0]));
-  const sub = chosen.reduce((s, m) => s + m[3], 0), d = pct(chosen.length), disc = sub * d / 100;
+  const full = TODOS.every(id => sel.has(id)), precio = m => (m[0] === 'web' && full ? 0 : m[3]);
+  const sub = chosen.reduce((s, m) => s + precio(m), 0), d = pct(chosen.length, full), disc = sub * d / 100;
   let total = base.p + sub - disc;
   const fund = $('#fund').checked, fd = fund ? total * 0.2 : 0;
   total -= fd;
-  const rows = [['Base', eur(base.p)], ...chosen.map(m => [m[1], eur(m[3])])];
-  if (d) rows.push([`Descuento por ${chosen.length} módulos (−${d} %)`, '−' + eur(disc), 1]);
+  const rows = [['Base', eur(base.p)], ...chosen.map(m => [m[1], m[0] === 'web' && full ? 'Gratis' : eur(m[3])])];
+  if (d) rows.push([`Descuento por ${full ? 'llevar todos los módulos' : chosen.length + ' módulos'} (−${d} %)`, '−' + eur(disc), 1]);
   if (fund) rows.push(['Precio fundador (−20 %)', '−' + eur(fd), 1]);
   $('#rows').innerHTML = rows.map(([a, b, g]) => `<div class="row${g ? ' good' : ''}"><span>${a}</span><b>${b}</b></div>`).join('');
   $('#tot').innerHTML = `${eur(total)}<small> /mes</small>`;
   const ini = document.querySelector('input[name=inicio]:checked').value, libre = ini !== 'sin';
   $('#setup').innerHTML = libre ? '<s style="opacity:.6">390 €</s> 0 €' : '390 €';
   $('#anual-txt').textContent = `Pagas 12 meses por adelantado (${eur(total * 12)}) y no pagas alta.`;
-  document.querySelectorAll('#steps span').forEach(s => s.classList.toggle('hit', chosen.length >= +s.dataset.k && pct(chosen.length) === pct(+s.dataset.k)));
+  document.querySelectorAll('#steps span').forEach(s => s.classList.toggle('hit', s.dataset.k === 'full' ? full : !full && chosen.length >= +s.dataset.k && pct(chosen.length, false) === pct(+s.dataset.k, false)));
   try { localStorage.setItem('lr-mods', JSON.stringify([...sel])); } catch (e) {}
 }
 $('#mods').addEventListener('change', e => { const v = e.target.value; if (!v) return; e.target.checked ? sel.add(v) : sel.delete(v); calc(); });
@@ -350,13 +353,14 @@ const MM = [
   ['escandallos', 'Escandallos y rentabilidad', 15, 'videos/mod-escandallos', 'desk', 'Cuánto te cuesta y cuánto te deja cada plato', ['Coste, margen y precio recomendado de cada plato con tus facturas.', 'Te avisa cuando un proveedor sube el precio y a qué platos afecta.', 'Te dice qué platos te convienen de verdad.']],
   ['stock', 'Stock y proveedores', 12, 'videos/mod-stock', 'desk', 'Que no se te acabe nada', ['Las existencias bajan solas con cada venta.', 'Avisos de lo que baja del mínimo.', 'Prepara el pedido de cada proveedor para que solo lo revises.']],
   ['contabilidad', 'Contabilidad', 19, 'videos/mod-contabilidad', 'desk', 'Para quien no es contable', ['Ventas, gastos y beneficio, sin hojas de cálculo.', 'Facturas de proveedores por pagar y pagadas.', 'Libros de IVA y asientos listos para pasárselos a tu gestoría. Son borradores: no sustituye a tu gestoría.']],
+  ['web', 'Web de tu negocio', 9, null, 'none', 'Tu web, creada por nosotros', ['Creación gratis: partimos de una plantilla y la adaptamos con tu logo, fotos, colores y textos.', 'La carta se actualiza sola desde el TPV: cambias un plato y cambia en tu web.', 'Incluye alojamiento y un botón de reservas.', 'El dominio va aparte, a tu nombre (unos 12 € al año). Gratis para quien contrata todos los módulos.']],
   ['asistente', 'Asistente de IA', 19, null, 'chat', 'Maneja tu TPV hablándole', ['Cambia un precio, oculta un plato o guarda una factura con una foto, por voz o por escrito.', 'Siempre te pide confirmación antes de cambiar nada.', 'No toca nunca los cobros, las facturas a clientes, el cierre de caja, los impuestos, los clientes ni los empleados.']]
 ];
 const CHAT = '<div class="chat" aria-label="Ejemplo de conversación con el asistente"><div class="msg you">Sube la caña a 2,20 €</div><div class="msg ai">Te lo preparo. Revisa y confirma:<div class="card"><small>Cambiar precio</small><b>Caña</b><span>2,00 € → 2,20 €</span><div class="ok">Confirmar</div></div></div><div class="msg you">Sí</div><div class="msg ai">Hecho. La caña cuesta 2,20 €.</div><small class="muted">Conversación de ejemplo. Función en pruebas.</small></div>';
 function showMod(id, scroll) {
   const m = MM.find(x => x[0] === id) || MM[0];
   document.querySelectorAll('#mlist button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === m[0]));
-  const media = m[4] === 'chat' ? `<div class="soon">${CHAT}</div>` : `<div class="${m[4] === 'phone' ? 'phone' : ''}"><video src="${m[3]}.mp4" poster="${m[3]}.jpg" controls preload="metadata" playsinline></video></div>`;
+  const media = m[4] === 'none' ? '' : m[4] === 'chat' ? `<div class="soon">${CHAT}</div>` : `<div class="${m[4] === 'phone' ? 'phone' : ''}"><video src="${m[3]}.mp4" poster="${m[3]}.jpg" controls preload="metadata" playsinline></video></div>`;
   const beta = m[0] === 'asistente' ? ' <span class="tag">En pruebas · próximamente</span>' : '';
   $('#mpanel').innerHTML = `${media}<div class="txt"><h3>${m[5]}${beta}</h3><ul>${m[6].map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><span class="price-tag">${m[0] === 'base' ? 'Base: ' + m[2] + ' €/mes' : m[2] + ' €/mes'}</span>${m[0] === 'base' ? '' : `<button class="btn pri" type="button" data-add="${m[0]}">Añadir a mi precio</button>`}<a class="btn sec" href="#precios">Ver precio total</a></div></div>`;
   if (scroll) $('#modulos').scrollIntoView({ block: 'start' });
@@ -410,6 +414,7 @@ quiz();
 const faq = [
   ['¿Necesito internet para cobrar?', 'No. El TPV funciona en un ordenador de tu local y los móviles se conectan por la wifi del local. Si se cae internet sigues cobrando, y lo que haya que enviar a Hacienda se manda solo cuando vuelve.'],
   ['¿Tengo que comprar aparatos nuevos?', 'Normalmente no. Vale un ordenador con Windows, los móviles de tu equipo como comanderos y tus impresoras de tickets si son de red o USB. Si te falta algo, te mandamos un kit ya configurado.'],
+  ['¿Me hacéis la web?', 'Sí. Te creamos la web de tu local sin cobrarte la creación, con tu carta conectada al TPV, alojamiento y un botón de reservas. Va incluida si contratas todos los módulos; si no, es el módulo Web por 9 € al mes. El dominio es aparte y a tu nombre (unos 12 € al año). Si ya tienes web, estudiamos contigo cómo conectar su carta con el TPV según la plataforma que uses.'],
   ['¿Hay permanencia?', 'Tú eliges. Puedes pagar la puesta en marcha (390 €) y no tener permanencia, o tener la puesta en marcha gratis pagando el año completo o aceptando una permanencia de 12 meses. Si no tienes permanencia, pagas mes a mes y puedes quitar un módulo cuando quieras; sus datos se quedan guardados por si vuelves a activarlo.'],
   ['¿Quién me lo instala?', 'Nosotros, a distancia. Pasamos tu carta, tus mesas y tus impresoras y te enseñamos a usarlo por videollamada.'],
   ['¿Cumple VeriFactu?', 'Está diseñado para cumplirlo: un ticket cobrado no se borra, se corrige con otro, y cada uno queda registrado. Estamos terminando la conexión con el proveedor que envía los registros a Hacienda; te avisaremos antes de la puesta en marcha.'],
