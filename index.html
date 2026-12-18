@@ -173,7 +173,7 @@ nav.top .links{gap:16px}
     <h1>Hecho por hosteleros, para hosteleros.</h1>
     <p class="lead">Para el bar y el restaurante que no llegan a todo. Cobra, manda a cocina, cumple con Hacienda y sabe qué platos te dan dinero, con un asistente de IA que lo maneja por ti. Desde 29 €/mes. Tú eliges: sin permanencia, o con permanencia y la puesta en marcha gratis.</p>
     <div class="cta"><a class="btn pri" href="#precios">Calcula tu precio en 1 minuto</a><a class="btn sec" href="#videos">Verlo funcionar</a></div>
-    <p class="note"><b>¿Vienes de otro TPV?</b> Te lo dejamos montado gratis y te pagamos hasta 3 meses de la permanencia que te quede.</p>
+    <p class="note"><b>¿Vienes de otro TPV?</b> Te pasamos tu carta y tus datos sin coste y te regalamos hasta 3 meses de la permanencia que te quede.</p>
   </div>
   <div class="screen">
     <video src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline aria-label="El TPV tomando una comanda y cobrando a partes iguales"></video>
@@ -224,7 +224,6 @@ nav.top .links{gap:16px}
     <div class="tot" id="tot">29 €<small> /mes</small></div>
     <div id="rows" style="margin-top:16px"></div>
     <label><input type="checkbox" id="fund" checked> Precio fundador (−20 % para siempre)</label>
-    <label><input type="checkbox" id="vengo"> Vengo de otro TPV</label>
     <fieldset class="start"><legend>Puesta en marcha: elige cómo empezar</legend>
       <label><input type="radio" name="inicio" value="anual"> <span><b>Gratis pagando el año completo</b><small id="anual-txt"></small></span></label>
       <label><input type="radio" name="inicio" value="perm" checked> <span><b>Gratis con permanencia de 12 meses</b><small>Sin cuota de alta; te comprometes 12 meses.</small></span></label>
@@ -296,7 +295,7 @@ const ico = {
 const points = [
   ['ley', 'Cumples la ley sin pensar en ella', 'VeriFactu, hoja de alérgenos y fichaje de empleados van en la base. No hay que comprar nada aparte para estar en regla.'],
   ['mod', 'Pagas solo lo que usas', 'Base de 29 € al mes y módulos de 6 a 19 €. Si un mes no necesitas algo, lo quitas.'],
-  ['cam', 'Cambiarte no te cuesta nada', 'Te lo montamos gratis con tu carta y tus mesas, y te ayudamos con la permanencia que te quede. Funciona con el ordenador Windows y los móviles que ya tienes.'],
+  ['cam', 'Cambiarte no te cuesta nada', 'Te pasamos tu carta, tus mesas y tus datos sin coste, y te ayudamos con la permanencia que te quede. Funciona con el ordenador Windows y los móviles que ya tienes.'],
   ['hab', 'Te contesta un hostelero', 'Por WhatsApp. Alguien que sabe lo que es un sábado a las diez de la noche con la terraza llena.'],
   ['ia', 'Un asistente que hace el trabajo pesado', 'Cambia un precio, oculta un plato o guarda una factura con una foto. Se lo dices y tú confirmas.'],
   ['din', '¿Cuánto ganas de verdad con cada plato?', 'Mete tus facturas a mano y el TPV te dice lo que te cuesta cada plato y qué te deja. Con el asistente de IA, que está en pruebas, también podrás meter los gastos con una foto.']
@@ -331,7 +330,7 @@ function calc() {
   if (fund) rows.push(['Precio fundador (−20 %)', '−' + eur(fd), 1]);
   $('#rows').innerHTML = rows.map(([a, b, g]) => `<div class="row${g ? ' good' : ''}"><span>${a}</span><b>${b}</b></div>`).join('');
   $('#tot').innerHTML = `${eur(total)}<small> /mes</small>`;
-  const ini = document.querySelector('input[name=inicio]:checked').value, libre = ini !== 'sin' || $('#vengo').checked;
+  const ini = document.querySelector('input[name=inicio]:checked').value, libre = ini !== 'sin';
   $('#setup').innerHTML = libre ? '<s style="opacity:.6">390 €</s> 0 €' : '390 €';
   $('#anual-txt').textContent = `Pagas 12 meses por adelantado (${eur(total * 12)}) y no pagas alta.`;
   document.querySelectorAll('#steps span').forEach(s => s.classList.toggle('hit', chosen.length >= +s.dataset.k && pct(chosen.length) === pct(+s.dataset.k)));
@@ -339,7 +338,7 @@ function calc() {
 }
 $('#mods').addEventListener('change', e => { const v = e.target.value; if (!v) return; e.target.checked ? sel.add(v) : sel.delete(v); calc(); });
 document.querySelectorAll('input[name=inicio]').forEach(i => i.addEventListener('change', calc));
-$('#fund').addEventListener('change', calc); $('#vengo').addEventListener('change', calc);
+$('#fund').addEventListener('change', calc);
 calc();
 
 const MM = [
@@ -368,7 +367,7 @@ $('#mpanel').addEventListener('click', e => { const b = e.target.closest('[data-
 showMod('base');
 
 const offers = [
-  ['0 €', 'Alta gratis', 'Si vienes de otro TPV no pagas la puesta en marcha: pasamos tu carta, tus mesas y tus impresoras.'],
+  ['0 €', 'Tus datos, sin coste', 'Si vienes de otro TPV, te pasamos tu carta, tus mesas y tus impresoras sin coste. La puesta en marcha se elige como para cualquier cliente.'],
   ['3 meses', 'Tu permanencia, a nuestra cuenta', 'Si te queda permanencia con tu proveedor, te regalamos hasta 3 meses de cuota para compensarla.']
 ];
 $('#offers').innerHTML = offers.map(([n, t, d, l]) => `<div class="off"><div class="n">${n}</div><h3>${t}</h3><p>${d}</p>${l ? '<span class="tag legal">Pendiente de revisión legal</span>' : ''}</div>`).join('');
